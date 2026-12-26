@@ -1,0 +1,2 @@
+patient_id,age,phenotype,phe_umol_l,tyr_umol_l,diet_adherence,bh4_responsive,metabolic_control,pah_residual_activity,slc7a5_carrier,data_origin
+External-PKU-001,12,classical PKU,900,45,0.65,0,poor,0.10,0,external uploaded

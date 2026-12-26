@@ -1,0 +1,4 @@
+source_id,accession_or_doi,domain,organism_or_specimen,patient_linkage,public_data_status,usable_for_classifier,notes,source_url
+prjna447916,PRJNA447916,16S gut microbiome,human stool,18 PKU and 19 mild HPA/healthy comparison children,FASTQ public,limited_external_expansion,16S only; expands PKU microbiome sample context but cannot establish virome signatures,https://www.ncbi.nlm.nih.gov/bioproject/PRJNA447916
+prjna355863,PRJNA355863,16S gut microbiome,human stool,8 PKU and 10 healthy controls,FASTQ public,limited_external_expansion,16S only; no viral abundance or metavirome reads,https://www.ncbi.nlm.nih.gov/bioproject/PRJNA355863
+prjna908845,PRJNA908845,16S gut microbiome,human stool,1 elderly PKU patient and 1 control,FASTQ public,very_limited,Sample size too small for training or virome inference,https://www.ncbi.nlm.nih.gov/bioproject/PRJNA908845

@@ -1,0 +1,3 @@
+task,validation,n_samples,positive_class,negative_class,accuracy,balanced_accuracy,f1,roc_auc,mcfadden_pseudo_r2,common_selected_features_across_folds,feature_selection_per_fold,permutation_roc_auc_p_value,permutation_count
+carrier,leave-one-out cross-validation,19,10,9,1.0,1.0,1.0,1.0,0.879071042027469,22,50,0.0196078431372549,50
+phe_level,leave-one-out cross-validation,19,9,10,0.3157894736842105,0.3111111111111111,0.23529411764705882,0.2555555555555556,-1.594588102949373,12,50,0.7254901960784313,50

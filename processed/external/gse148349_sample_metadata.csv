@@ -1,0 +1,67 @@
+gsm,title,species,model_or_tissue,is_pah_mouse_model,treatment_or_condition,source,classifier_relevance,platform_matrix
+GSM4462240,Untreated [p3138_5721/1],Mus musculus,mouse Pah-enu2 liver study,True,untreated,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462241,Untreated [p3138_5721/2],Mus musculus,mouse Pah-enu2 liver study,True,untreated,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462242,Untreated [p3138_5721/3],Mus musculus,mouse Pah-enu2 liver study,True,untreated,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462243,Untreated [p3138_5721/4],Mus musculus,mouse Pah-enu2 liver study,True,untreated,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462244,1 m after LNP injection [p3138_5721/5],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462245,1 m after LNP injection [p3138_5721/6],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462246,1 m after LNP injection [p3138_5721/7],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462247,1 m after LNP injection [p3138_5721/8],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462248,"16 m after AAV injection, no sgRNA [p3138_5721/9]",Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462249,"16 m after AAV injection, no sgRNA [p3138_5721/10]",Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462250,"16 m after AAV injection, no sgRNA [p3138_5721/11]",Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462251,16 m after AAV injection [p3138_5721/12],Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462252,16 m after AAV injection [p3138_5721/13],Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462253,16 m after AAV injection [p3138_5721/14],Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462254,16 m after AAV injection [p3138_5721/15],Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462255,48 h  after LNP injection [p3138_5721/16],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462256,48 h  after LNP injection [p3138_5721/17],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462257,48 h  after LNP injection [p3138_5721/18],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462258,48 h  after LNP injection [p3138_5721/19],Mus musculus,mouse Pah-enu2 liver study,True,LNP,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462259,2 m after AAV injection [p3138_5721/20],Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462260,2 m after AAV injection [p3138_5721/21],Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462261,2 m after AAV injection [p3138_5721/22],Mus musculus,mouse Pah-enu2 liver study,True,AAV,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462277,4_rep1 [p3138_o6708/1],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462278,2_rep1 [p3138_o6708/2],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462279,1_rep1 [p3138_o6708/3],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462280,0_5_rep1 [p3138_o6708/4],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462281,0_25_rep1 [p3138_o6708/5],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462282,0_rep1 [p3138_o6708/6],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462283,4_rep2 [p3138_o6708/7],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462284,2_rep2 [p3138_o6708/8],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462285,1_rep2 [p3138_o6708/9],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462286,0_5_rep2 [p3138_o6708/10],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462287,0_25_rep2 [p3138_o6708/11],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462288,0_rep2 [p3138_o6708/12],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462289,4_rep3 [p3138_o6708/13],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462290,2_rep3 [p3138_o6708/14],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462291,1_rep3 [p3138_o6708/15],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462292,0_5_rep3 [p3138_o6708/16],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462293,0_25_rep3 [p3138_o6708/17],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462294,0_rep3 [p3138_o6708/18],Mus musculus,mouse Pah-enu2 liver study,True,base-editor condition,GSE148349,limited; mouse model,GSE148349-GPL24247_series_matrix.txt.gz
+GSM4462262,"Full intein, top 5% RFP [p3138_6230/1]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462263,"Full intein, top 5% RFP [p3138_6230/2]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462264,"Full intein, top 5% RFP [p3138_6230/3]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462265,RFP control [p3138_6230/4],Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462266,RFP control [p3138_6230/5],Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462267,RFP control [p3138_6230/6],Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462268,"BE3-spCas, top 5% GFP [p3138_6230/7]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462269,"BE3-spCas, top 5% GFP [p3138_6230/8]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462270,"BE3-spCas, top 5% GFP [p3138_6230/9]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462271,"BE3-saCas, top 5% GFP [p3138_6230/10]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462272,"BE3-saCas, top 5% GFP [p3138_6230/11]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462273,"BE3-saCas, top 5% GFP [p3138_6230/12]",Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462274,GFP control [p3138_6230/13],Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462275,GFP control [p3138_6230/14],Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462276,GFP control [p3138_6230/15],Homo sapiens,human cell line,False,unknown,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462295,HEK_1high_rep1 [p3138_o6813/1],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462296,HEK_2_rep1 [p3138_o6813/2],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462297,HEK_3_rep1 [p3138_o6813/3],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462298,HEK_4_rep1 [p3138_o6813/4],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462299,HEK_1high_rep2 [p3138_o6813/5],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462300,HEK_2_rep2 [p3138_o6813/6],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462301,HEK_3_rep2 [p3138_o6813/7],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462302,HEK_4_rep2 [p3138_o6813/8],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462303,HEK_1high_rep3 [p3138_o6813/9],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462304,HEK_2_rep3 [p3138_o6813/10],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz
+GSM4462305,HEK_3_rep3 [p3138_o6813/11],Homo sapiens,human cell line,False,base-editor condition,GSE148349,excluded; human cell-line/editing study,GSE148349-GPL24676_series_matrix.txt.gz

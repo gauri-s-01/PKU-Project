@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-12-25T13:00:47.833993+00:00",
+  "model_relevant_cohort_count": 3,
+  "downloaded_metadata_counts": {
+    "PRJNA447916": {
+      "run_count": 37,
+      "sample_count": 37
+    },
+    "PRJNA355863": {
+      "run_count": 1,
+      "sample_count": 1
+    },
+    "PRJNA908845": {
+      "run_count": 2,
+      "sample_count": 2
+    }
+  },
+  "total_claimed_pku_controls_not_combinable": "Counts vary by study and no harmonized genus table was supplied",
+  "why_not_merged": [
+    "Different 16S primers and sequencing platforms",
+    "Different taxonomic classifiers",
+    "Different diets and phenotype definitions",
+    "No patient-level matched counts in this package"
+  ],
+  "ready_for_raw_feature_training": false,
+  "cohorts": [
+    {
+      "source_id": "prjna447916",
+      "accession_or_doi": "PRJNA447916",
+      "domain": "16S gut microbiome",
+      "organism_or_specimen": "human stool",
+      "patient_linkage": "18 PKU and 19 mild HPA/healthy comparison children",
+      "public_data_status": "FASTQ public",
+      "usable_for_classifier": "limited_external_expansion",
+      "notes": "16S only; expands PKU microbiome sample context but cannot establish virome signatures",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA447916"
+    },
+    {
+      "source_id": "prjna355863",
+      "accession_or_doi": "PRJNA355863",
+      "domain": "16S gut microbiome",
+      "organism_or_specimen": "human stool",
+      "patient_linkage": "8 PKU and 10 healthy controls",
+      "public_data_status": "FASTQ public",
+      "usable_for_classifier": "limited_external_expansion",
+      "notes": "16S only; no viral abundance or metavirome reads",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA355863"
+    },
+    {
+      "source_id": "prjna908845",
+      "accession_or_doi": "PRJNA908845",
+      "domain": "16S gut microbiome",
+      "organism_or_specimen": "human stool",
+      "patient_linkage": "1 elderly PKU patient and 1 control",
+      "public_data_status": "FASTQ public",
+      "usable_for_classifier": "very_limited",
+      "notes": "Sample size too small for training or virome inference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA908845"
+    }
+  ]
+}

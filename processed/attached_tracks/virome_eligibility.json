@@ -1,0 +1,20 @@
+{
+  "assay": "16S rRNA V4 amplicon",
+  "host_source": "human stool",
+  "n_samples": 9,
+  "n_pku": 5,
+  "n_control": 4,
+  "direct_virome_reads": false,
+  "can_test_virus_presence": false,
+  "can_test_virus_abundance": false,
+  "can_correlate_measured_virome_to_pku": false,
+  "indirect_output_available": "Bacteria-to-known-phage host associations from Virus-Host DB",
+  "interpretation": "16S reads may be contaminated with trace non-bacterial DNA, but there is no validated protocol for recovering actual gut viral abundance from this assay.",
+  "required_next_data": [
+    "Matched stool samples from PKU and controls",
+    "Shotgun metagenomic or metatranscriptomic sequencing",
+    "Preferably viral-like-particle enrichment for metavirome sequencing",
+    "Predefined PKU/control and diet/metabolic-control labels",
+    "Enough samples for cohort-level PERMANOVA and sparse models"
+  ]
+}

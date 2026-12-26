@@ -1,0 +1,2 @@
+model,validation,n_samples,n_pku,n_control,accuracy,balanced_accuracy,f1,roc_auc,permutation_roc_auc_p_value,permutation_count,clinical_status,generalization_warning
+two-layer hierarchical graph-informed logistic regression,leave-one-out cross-validation,9,5,4,1.0,1.0,1.0,1.0,0.004975124378109453,200,feasibility-only; insufficient independent PKU/control samples,Perfect LOOCV accuracy at n=9 is not evidence of external classifier performance.

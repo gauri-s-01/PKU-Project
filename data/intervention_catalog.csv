@@ -1,0 +1,7 @@
+intervention_id,name,type,pku_context,expected_effect,caveat,source_url
+sapropterin,Sapropterin dihydrochloride,pharmacotherapy,BH4-responsive HPA/PKU,Improves PAH activity and Phe tolerance in responders,Requires response testing and specialist dosing,https://www.ema.europa.eu/en/medicines/human/EPAR/kuvan
+pegvaliase,Pegvaliase (Palynziq),pharmacotherapy,Adult PKU,Converts Phe in the circulation to trans-cinnamic acid,Risk of hypersensitivity and immunologic adverse effects,https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/pegvaliase-pkv-zi-previously-known-palp-valisase
+lnaa,Large neutral amino acids,nutrient therapy,PKU,Competes with Phe for LAT1 transport and may reduce brain Phe influx,Evidence and formulation-dependent; specialist supervision,https://pubmed.ncbi.nlm.nih.gov/33708642/
+protein_substitute,Phe-free amino-acid protein substitute,medical diet,PKU,Supplies amino acids while restricting natural Phe,Does not treat PAH deficiency directly; adherence and micronutrient monitoring needed,https://pubmed.ncbi.nlm.nih.gov/33348975/
+glycomacropeptide,Glycomacropeptide medical food,medical diet,PKU,Low-Phe protein alternative,Requires amino-acid supplementation and individual tolerance,https://pubmed.ncbi.nlm.nih.gov/27384468/
+synb1618,Engineered E. coli Nissle 1917 (SYNB1618),live biotherapeutic,PKU,Consumes Phe in the gut and lowers Phe exposure,Clinical/engineering study context; not an approved general recommendation,https://pubmed.ncbi.nlm.nih.gov/33626279/

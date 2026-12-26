@@ -1,0 +1,15 @@
+{
+  "model": "two-layer hierarchical graph-informed logistic regression",
+  "validation": "leave-one-out cross-validation",
+  "n_samples": 9,
+  "n_pku": 5,
+  "n_control": 4,
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "f1": 1.0,
+  "roc_auc": 1.0,
+  "permutation_roc_auc_p_value": 0.004975124378109453,
+  "permutation_count": 200,
+  "clinical_status": "feasibility-only; insufficient independent PKU/control samples",
+  "generalization_warning": "Perfect LOOCV accuracy at n=9 is not evidence of external classifier performance."
+}

@@ -1,0 +1,39 @@
+{
+  "model_type": "NumPy normalized-adjacency graph propagation + spectral embedding",
+  "level_1": "organ/gut compartment nodes",
+  "level_2": "22-gene module, pathways, genera",
+  "module_size": 22,
+  "module_genes": [
+    "PAH",
+    "GCH1",
+    "PTS",
+    "QDPR",
+    "PCBD1",
+    "SPR",
+    "DHFR",
+    "TAT",
+    "HPD",
+    "HGD",
+    "FAH",
+    "GSTZ1",
+    "TH",
+    "DDC",
+    "DBH",
+    "TPH1",
+    "TPH2",
+    "MAOA",
+    "MAOB",
+    "COMT",
+    "SLC6A3",
+    "SLC6A4"
+  ],
+  "node_count": 53,
+  "edge_count": 123,
+  "phage_association_count": 12,
+  "limitations": [
+    "Not supervised PKU classification",
+    "No patient-linked organ expression",
+    "Gut genera come from a 9-sample, non-significant cohort",
+    "Knowledge edges are priors, not causal evidence"
+  ]
+}
