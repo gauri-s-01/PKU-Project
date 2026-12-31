@@ -1,1086 +1,226 @@
-# PKU Multi-Omics Project: Complete Report
+# PKU Multi-Organ Analysis Dashboard: Current App Guide
 
-**Project:** Hierarchical multi-organ PKU analysis, gut microbiome/virome integration, intervention exploration and dashboard  
-**Status:** Research prototype; not a clinical diagnostic or treatment system
+**Updated:** 2026-12-31
 
-## 1. Executive summary
+**Purpose:** Explain the datasets, methods, results, and limitations represented by the current Streamlit app. This report describes the current tabs only; retired dashboard sections are intentionally omitted.
 
-This project contains:
+## 1. What the app currently contains
 
-- an audited and cleaned GTEx reference-expression package;
-- a four-organ hierarchical graph for liver, brain, gut and kidney;
-- a PKU module spanning Phe metabolism, BH4 synthesis, tryptophan metabolism and neurotransmitter pathways;
-- pediatric PKU/control gut 16S statistics;
-- an alkaptonuria urine positive-control analysis;
-- GSE294755 iPSC carrier/Phe-condition expression analysis;
-- GSE148349 mouse/cell-line base-editing dataset auditing;
-- external PKU microbiome cohort discovery;
-- synthetic virtual-patient profiles;
-- intervention ranking and observed-versus-predicted Phe visualizations;
-- measured metavirome upload support;
-- a Streamlit dashboard with patient selection, plots, heatmaps and evidence-limit cards.
+The app has seven top-level tabs:
 
-The project does **not** contain a clinically validated PKU classifier, a matched patient multi-organ dataset or a matched PKU metavirome cohort.
+1. **Overview** — project data snapshot and external resources.
+2. **Gut microbiome** — pediatric stool 16S community and genus comparisons.
+3. **GSE294755 iPSC validation** — unsupervised PCA of cultured cell-line arrays.
+4. **Hierarchical graph** — interactive, illustrative activity propagation over a curated organ/gene/pathway/microbe graph.
+5. **GTEx empirical graph** — donor-level, covariate-adjusted gene-expression associations across liver, brain, and gut.
+6. **PKU severity classifier** — exploratory PPML label classification, genotype lookup, confusion matrix, and allele/BLOSUM association.
+7. **PAH variants** — ClinVar variant track and linked protein structure, BLOSUM62 distribution, and healthy GTEx expression.
 
-The only separate real PKU/control datasets currently suitable for small exploratory modeling are:
+The app subtitle is **“PAH variants | Protein structure | Genotype–severity patterns | Cross-organ gene coupling | Organ-level gene networks.”** Collapsible cards labelled **Data sources & methods** summarize the source and analysis for the relevant views.
 
-1. 9 pediatric stool 16S samples: 5 PKU and 4 controls.
-2. 19 GSE294755 iPSC microarray samples: 10 carrier and 9 noncarrier, with 10 low-Phe and 9 high-Phe conditions.
+## 2. Data sources and how they are used
 
-Neither can support clinical validation. GSE294755 is cultured iPSC material, not independent patient organ tissue.
-
----
-
-## 2. Scientific objective
-
-The original objective was to model PKU as a hierarchical multi-organ system:
-
-- **Layer 1 - intra-organ:** organ-to-gene, organ-to-pathway and gene-to-pathway links.
-- **Layer 2 - inter-organ:** same-gene links across biologically relevant organs.
-
-The kidney was added because it is a biologically relevant clearance and urinary-metabolite organ, and because the project contains urine/metabolite evidence. The final graph currently uses:
-
-- liver
-- brain
-- gut
-- kidney
-
-It is not a complete tissue-specific molecular model. Organ membership is based on the fixed PKU module and existing project knowledge tables, not on a tissue-wide experimentally validated interaction model.
-
----
-
-## 3. Datasets included
-
-### 3.1 GTEx healthy-reference expression
-
-GTEx v11 sample and donor information was included to provide normal tissue-expression context.
-
-Key characteristics:
-
-- 117 complete three-organ GTEx donors
-- 1,450 tissue samples across liver, brain and broad gut
-- 205 measured expression genes in the complete curated package
-- kidney retained as a separate reference, not part of the original complete cohort
-- expression unit: TPM
-- missing expression cells are preserved as missing
-- no GTEx values are replaced with zero
-
-Use:
-
-- healthy tissue-reference expression
-- organ/gene graph context
-- not PKU diagnosis
-- not PKU/control supervised learning
-
-Primary sources:
-
-- `GTEx_Analysis_v11_Annotations_SampleAttributesDS.txt`
-- `GTEx_Analysis_v11_Annotations_SubjectPhenotypesDS.txt`
-- GTEx v11 GCT URL
-- tissue consensus and GTEx tissue summary tables
-
-### 3.2 Pediatric stool 16S cohort
-
-**BioProject:** PRJNA1161376
-
-Data:
-
-- 9 matched stool samples
-- 5 PKU
-- 4 control
-- genus-count table
-- 327 genera before prevalence filtering
-- 204 genera after 20% prevalence filtering
-
-Files:
-
-- `data/attached/PRJNA1161376_genus_abundance (Padiatric Cohort).csv`
-- `data/attached/pediatric_labels.csv`
-
-Results:
-
-- Shannon diversity p = 0.111
-- PERMANOVA pseudo-F = 0.6726
-- PERMANOVA p = 0.495
-- genera with FDR q < 0.1 = 0
-
-Interpretation:
-
-- Shannon diversity showed a trend lower in PKU but was not significant.
-- PERMANOVA found no detectable community separation.
-- This result is a small-sample null, not evidence that no difference exists.
-
-This is bacterial 16S data. It does not contain direct virome abundance.
-
-### 3.3 Urine alkaptonuria positive-control cohort
-
-**Study:** ST002297 / SONIA 2
-
-Data:
-
-- 103 patients
-- 53 treated
-- 50 untreated
-- visits V1, V4 and V6
-- 14 retained metabolites after the repeated-value filter
-- duplicate clinical sample columns P63/P64/P65 and `.1` suffixes were preserved as replicates
-
-File:
-
-- `data/attached/ST002297_AN003752_urine_metabolites.csv`
-
-Key interpretation:
-
-- this is an **alkaptonuria** trial, not a PKU trial;
-- nitisinone treatment explains the treated-versus-untreated metabolite pattern;
-- it is useful as a positive control for change-from-baseline code;
-- values are scaled intensities, not µM concentrations;
-- it must not be presented as PKU urine evidence.
-
-### 3.4 GSE294755 iPSC microarray
-
-**GEO:** GSE294755  
-**BioProject:** PRJNA1251554  
-**Platform:** GPL21185
-
-Data:
-
-- 19 patient-derived iPSC microarray samples
-- 10 carrier of rs113883650
-- 9 noncarrier
-- 10 low-Phe conditions
-- 9 high-Phe conditions
-- 58,341 expression rows in the downloaded matrix
-
-Files:
-
-- `data/external/GSE294755_series_matrix.txt.gz`
-- `data/external/GSE294755_RAW.tar`
-- `processed/external/gse294755_expression.parquet`
-- `processed/external/gse294755_sample_labels.csv`
-
-Interpretation:
-
-- it is useful for PKU-variant and Phe-condition mechanism analysis;
-- it is not a 19-patient independent organ-tissue cohort;
-- it should not be described as 19 independent clinical patients.
-
-### 3.5 GSE148349 mouse/cell-line base-editing study
-
-**GEO:** GSE148349  
-**BioProject:** PRJNA623983
-
-Data:
-
-- 66 total GEO samples
-- 40 mouse Pah-enu2 liver/model samples
-- 26 human cell-line samples
-
-Files:
-
-- `data/external/GSE148349-GPL24247_series_matrix.txt.gz`
-- `data/external/GSE148349-GPL24676_series_matrix.txt.gz`
-- `processed/external/gse148349_sample_metadata.csv`
-
-Interpretation:
-
-- mouse Pah-enu2 samples are useful for PKU mouse-model evidence;
-- human cell-line samples belong to a base-editing safety experiment;
-- the mouse and human platforms are not combined into one classification cohort.
-
-### 3.6 Published 2025 human PKU urine study
-
-**PMCID:** PMC12732599
-
-Data reported in the article:
-
-- 36 adult PKU patients
-- 34 healthy controls
-- untargeted HPLC-QTOF-MS urine metabolomics
-- 73 differential metabolites reported
-- Phe-derived, tryptophan, acylcarnitine, diet/microbiota and micronutrient signatures
-
-The raw individual-sample matrix was not confirmed or added to the model package.
-
-### 3.7 Published 2025 plasma/lipidomics study
-
-**PMCID:** PMC12346085
-
-Data reported in the article:
-
-- 73 patients:
-  - 35 PKU
-  - 22 mild HPA
-  - 16 BH4-responsive HPA
-- 20 controls
-- plasma quantitative amino-acid analysis
-- untargeted metabolomics
-- lipidomics
-
-The raw individual-sample matrix was not confirmed or added to the model package.
-
-### 3.8 Additional PKU 16S cohorts catalogued
-
-The external catalog contains:
-
-| Project | Claimed cohort | Availability | Use |
-|---|---:|---|---|
-| PRJNA447916 | 18 PKU and 19 MHP/comparison children | 37 ENA runs | evidence expansion only |
-| PRJNA355863 | 8 PKU and 10 healthy controls | 1 ENA run | evidence expansion only |
-| PRJNA908845 | 1 elderly PKU and 1 control | 2 ENA runs | too limited for training |
-
-These are 16S projects. Their raw genus/OTU tables were not harmonized and were not silently pooled into the classifier.
-
-### 3.9 Excluded datasets
-
-#### PRJEB43936 marine metagenomics
-
-- 65 ENA records
-- `scientific_name = marine metagenome`
-- no PKU labels
-- excluded as a marine dataset
-
-#### PRJNA816829 rat gut metagenomics
-
-- 9 rat stool metagenome records
-- no validated PKU phenotype
-- excluded from human PKU analysis
-
-### 3.10 Virome and metavirome evidence
-
-No matched PKU patient metavirome or virome reads are included.
-
-The current stool 16S data cannot prove:
-
-- bacteriophage presence
-- bacteriophage abundance
-- eukaryotic-virus presence
-- temperate-phage activation
-- free-virion abundance
-- lysogenic copy number
-- longitudinal patient virome dynamics
-
-An external stool VLP-metagenomic study was catalogued:
-
-- VEO-IBD: 54
-- healthy controls: 23
-- DNA and RNA sequencing of purified virus-like particles
-- detailed quality control, contig assignment and differential-analysis methods
-- source: [PMC7648169](https://pmc.ncbi.nlm.nih.gov/articles/PMC7648169/)
-
-This is not PKU evidence. It supplies a real metavirome method and reference population.
-
----
-
-## 4. Fixed 22-gene module
-
-The fixed module contains 22 genes:
-
-- PAH
-- GCH1
-- PTS
-- QDPR
-- PCBD1
-- SPR
-- DHFR
-- TAT
-- HPD
-- HGD
-- FAH
-- GSTZ1
-- TH
-- DDC
-- DBH
-- TPH1
-- TPH2
-- MAOA
-- MAOB
-- COMT
-- SLC6A3
-- SLC6A4
-
-The module is split into biological groups:
-
-- PKU/BH4 axis
-- tyrosine catabolism
-- neurotransmitter synthesis and degradation
-- Phe/large-neutral-amino-acid transport
-
-Additional organ-specific transporter genes include SLC7A5, SLC3A2, SLC7A8, SLC16A10 and SLC43A2.
-
-Gene membership is a knowledge prior. It is not direct evidence of causal interaction in every organ.
-
----
-
-## 5. Organ-specific graph
-
-### 5.1 Liver
-
-Genes:
-
-- PAH
-- GCH1
-- PTS
-- QDPR
-- PCBD1
-- SPR
-- DHFR
-- TAT
-- HPD
-- HGD
-- FAH
-- GSTZ1
-
-Pathways:
-
-- Phe metabolism
-- BH4 synthesis
-
-### 5.2 Brain
-
-Genes:
-
-- TH
-- DDC
-- DBH
-- TPH1
-- TPH2
-- MAOA
-- MAOB
-- COMT
-- SLC6A3
-- SLC6A4
-
-Pathways:
-
-- tryptophan metabolism
-- serotonin/dopamine
-
-### 5.3 Gut
-
-Genes:
-
-- SLC7A5
-- SLC3A2
-- SLC7A8
-- SLC16A10
-- SLC43A2
-
-Pathways:
-
-- Phe metabolism
-- gut-bacteria Phe handling
-
-Gut genera are attached to the gut organ node from the pediatric 16S analysis.
-
-### 5.4 Kidney
-
-Genes:
-
-- TAT
-- HPD
-- HGD
-- FAH
-- GSTZ1
-- SLC7A5
-- SLC3A2
-- SLC16A10
-- SLC43A2
-
-Pathways:
-
-- Tyr catabolism
-- urinary metabolite clearance
-
-The kidney is included as a metabolite-clearance and urine-linked organ. It is a graph hypothesis, not proof of kidney expression for every listed gene.
-
----
-
-## 6. Two-layer hierarchical GNN
-
-### 6.1 Layer 1: intra-organ propagation
-
-The first layer:
-
-- organ → gene
-- organ → pathway
-- gene → pathway
-- gut organ → stool genera
-
-Edges are classified as intra-organ with layer `1`.
-
-### 6.2 Layer 2: inter-organ propagation
-
-The second layer connects matching genes across organs only where the gene belongs to both organ sets.
-
-Examples:
-
-- liver TAT → kidney TAT
-- gut SLC7A5 → kidney SLC7A5
-- liver FAH → kidney FAH
-
-Edges are classified as inter-organ with layer `2`.
-
-### 6.3 Backend model
-
-The current GNN implementation is a NumPy two-layer message-propagation model followed by an sklearn logistic-regression classifier.
-
-It should be described as:
-
-> a hierarchical graph-informed logistic classifier
-
-It should not be described as an independently trained PyTorch Geometric GNN.
-
-The implementation:
-
-1. builds organ-specific gene and pathway nodes;
-2. creates intra-organ and inter-organ adjacency matrices;
-3. propagates stool-genera or virtual activation values through layer 1;
-4. propagates the resulting node states through layer 2;
-5. creates graph-node features;
-6. trains logistic regression on the nine stool samples using leave-one-out cross-validation.
-
-The final graph backend is not an actual PKU diagnostic model.
-
----
-
-## 7. Classifier results
-
-### 7.1 Hierarchical pediatric stool classifier
-
-Training data:
-
-- 9 samples
-- 5 PKU
-- 4 controls
-
-Observed LOOCV metrics:
-
-- accuracy = 1.000
-- balanced accuracy = 1.000
-- F1 = 1.000
-- ROC-AUC = 1.000
-- permutation ROC-AUC p = 0.004975
-- 200 permutations
-
-Clinical status:
-
-- feasibility-only
-- insufficient independent samples
-- no external validation
-
-The permutation p-value does not repair the small-sample problem. Perfect LOOCV scores can be caused by memorization, cohort structure or feature leakage.
-
-### 7.2 GSE294755 iPSC classifier
-
-The GSE294755 nearest-centroid/selected-feature LOOCV classifier has two tasks:
-
-#### Carrier vs noncarrier
-
-- 19 samples
-- 10 carrier
-- 9 noncarrier
-- accuracy = 1.000
-- balanced accuracy = 1.000
-- F1 = 1.000
-- ROC-AUC = 1.000
-- permutation p = 0.019608
-
-#### Low-Phe vs high-Phe
-
-- 19 samples
-- 9 high-Phe
-- 10 low-Phe
-- accuracy = 0.315789
-- balanced accuracy = 0.311111
-- F1 = 0.235294
-- ROC-AUC = 0.255556
-- permutation p = 0.725490
-
-Interpretation:
-
-- carrier status may separate in this small culturing experiment;
-- Phe-condition separation was poor;
-- there is no independent holdout;
-- this does not classify real PKU versus non-PKU patients.
-
-### 7.3 Dashboard intervention “ML”
-
-There is no trained treatment-response ML model.
-
-Intervention scores are generated by a fixed rule table using:
-
-- Phe
-- Tyr
-- Phe/Tyr ratio
-- diet adherence
-- BH4 responsiveness
-- age
-- SLC7A5 carrier status
-- metabolic control
-
-They are synthetic and must be displayed as decision-support rules, not patient-outcome predictions.
-
----
-
-## 8. Intervention and drug features
-
-### 8.1 Intervention catalog
-
-The catalog includes:
-
-| Intervention | Type | Mechanism |
+| Source | Current use in the app | Scope and caveats |
 |---|---|---|
-| Sapropterin | pharmacotherapy | BH4-responsive PAH activity |
-| Pegvaliase | pharmacotherapy | circulating Phe conversion |
-| Large neutral amino acids | nutrient therapy | competition at LAT1 transport |
-| Phe-free protein substitute | medical diet | Phe restriction with protein supplementation |
-| Glycomacropeptide | medical diet | low-Phe protein alternative |
-| Engineered E. coli Nissle | live biotherapeutic | gut Phe degradation |
+| Pediatric 16S study PRJNA1161376 | Gut microbiome tab | 9 stool samples: 5 PKU and 4 controls. This is a small cohort and is not a clinical prediction dataset. |
+| GSE294755 | iPSC validation tab | 19 cultured iPSC arrays from 10 inferred cell-line groups: 10 carrier and 9 noncarrier arrays, with 10 low-Phe and 9 high-Phe conditions. Nine lines have both conditions; one line has only a low-Phe array. |
+| GTEx v11 healthy bulk RNA-seq | PAH expression panel and empirical cross-organ graph | The empirical graph uses 117 complete liver–brain–gut donors and 205 genes. The PAH expression panel uses the available target-organ samples, including kidney. Healthy reference tissue is not PKU patient tissue. |
+| Supplied PPML severity archives and feature dictionary | Severity classifier, genotype lookup, and allele-severity analyses | The three class archives provide aligned, headerless feature matrices. The files do not provide verified patient/sample identifiers, named feature columns, or severity thresholds. |
+| ClinVar PAH variant records | Variant track and missense summaries | Clinical classifications are catalogue annotations; they are not patient-level outcomes for the PPML cohort. |
+| Biopython BLOSUM62 | Missense substitution scores | A substitution-matrix score is not a clinical pathogenicity probability. |
+| RCSB PDB 1J8U and UniProtKB P00439 | Linked PAH structure viewer and domain annotation | PDB 1J8U resolves residues 118–424. UniProt annotates the ACT domain at residues 36–114. |
+| GSE148349 | Overview snapshot only | The Overview lists this study with n=40, but no current graph, chart, or model tab uses it. It should not be described as a result in the current analyses. |
 
-### 8.2 Observed-versus-predicted Phe
+The Overview also links GTEx, NCBI GEO/SRA, ClinVar, Biopython BLOSUM62, RCSB PDB 1J8U, and UniProtKB P00439.
 
-The dashboard supports:
+## 3. Current tabs and results
 
-- synthetic baseline Phe versus predicted post-intervention Phe;
-- external CSV upload with:
-  - `intervention`
-  - `observed_phe_umol_l`
-  - `predicted_phe_umol_l`
+### 3.1 Overview
 
-No real outcome model or clinical response data are included.
+The Overview is an inventory rather than an analysis. It lists the pediatric 16S cohort (n=9), GSE294755 (n=19), GSE148349 (n=40; inventory only), GTEx, 1,729 ClinVar PAH variants, and 789 parseable BLOSUM-scored missense records.
 
-### 8.3 Docking
+GTEx's “117 donors” refers specifically to the complete liver–brain–gut cohort for the empirical coupling analysis. It is not the total number of GTEx donors or samples used for the PAH expression panel.
 
-The dashboard accepts docking CSVs with:
+### 3.2 Gut microbiome
 
-- ligand
-- target
-- binding_affinity_kcal_mol
-- optional docking_method
+**Data and preparation**
 
-It does not calculate, estimate or fabricate docking scores.
+- PRJNA1161376 pediatric stool genus abundance: 5 PKU and 4 control samples.
+- 327 genera were present before prevalence filtering; 204 remain after requiring presence in at least 20% of samples.
+- Relative abundance is used for community distances. Genus comparisons use a centered log-ratio (CLR) value with a 0.5 pseudocount, followed by two-sided Mann–Whitney tests and Benjamini–Hochberg correction across genera.
 
-### 8.4 Mechanism graph
+**Views and interpretation**
 
-The mechanism graph maps each intervention to the general target:
+- **Bray–Curtis PCoA:** one point per stool sample; proximity represents more similar relative-abundance profiles.
+- **Shannon diversity:** displayed p = 0.11. This does not support a clear diversity difference in this small cohort.
+- **PERMANOVA:** pseudo-F = 0.673, p = 0.495. The overall community comparison is not significant.
+- **Genus bar chart and detail:** show PKU-minus-control median CLR differences and, for the selected genus, mean relative abundance, p, and q.
+- No genera pass q < 0.1. The smallest genus-level raw p is 0.0159, with adjusted q = 0.175. For example, Eggerthella has a positive median CLR difference (+4.27), while Collinsella has a negative difference (-6.42); neither is significant after multiple-testing correction.
 
-- Phe metabolic exposure
+These are exploratory cohort comparisons, not evidence that PKU causes a microbiome change. With only 5 cases and 4 controls, estimates are imprecise and the absence of significance does not establish equivalence.
 
-It is not a molecular binding network and is not based on docking until external docking data are uploaded.
+### 3.3 GSE294755 iPSC validation
 
----
+**Data:** 19 cultured iPSC arrays across 10 inferred cell lines. There are 10 carrier and 9 noncarrier arrays, and 10 low-Phe versus 9 high-Phe arrays. Nine lines have a low/high pair; one noncarrier line has only a low-Phe array.
 
-## 9. Dashboard features
+**Analysis and current view:** the app standardizes each finite expression feature across samples and performs two-component PCA. Each point is an array, colored by Phe condition and marked by cell line. The PCA uses 58,341 finite feature columns.
 
-The Streamlit dashboard has the following tabs.
+- PC1 explains 21.74% of variance; PC2 explains 11.23%.
+- The lowest-PC1 sample is GSM8919044 (high-Phe); the highest is GSM8919028 (low-Phe).
+- The plot is an unsupervised overview. The extreme samples do not establish a condition effect, and no paired differential-expression test, probe-level result table, or classifier is displayed.
 
-### 9.1 Overview
+### 3.4 Hierarchical graph
 
-- plain-language guide
-- external patient CSV upload
-- virtual patient dropdown
-- Phe, Tyr, Phe/Tyr, diet adherence and BH4-response cards
-- project sample-size cards
-- evidence-confidence chart
-- clinical-use warning
+**Graph data:** the underlying graph files contain 60 nodes—36 genes, 12 genus nodes, 8 pathways, and 4 organs—and 137 edges—128 intra-organ and 9 inter-organ. The renderer also draws a Blood hub. The graph tab provides:
 
-### 9.2 Gut microbiome
+- Layer and node-type filters.
+- A **PAH residual activity (%)** slider that seeds liver PAH from 0 to 100%.
+- A **Focus node** selector to emphasize a node's neighborhood, plus an **All gut microbes** option.
+- A collapsed gut-microbe cluster that can be expanded into individual genus nodes.
 
-- Shannon diversity p-value
-- PERMANOVA p-value
-- FDR q-value count
-- Bray-Curtis PCoA
-- raw-p-value volcano-style plot
-- genus CLR-difference bars
-- downloadable genus table
+**What the slider does:** nodes begin at a neutral value of 0.5. The selected liver PAH value is held fixed and deviation from the neutral baseline is propagated with strength 0.8, using two intra-organ steps and one inter-organ step when both layers are enabled. Node colors visualize this deterministic propagation relative to the baseline.
 
-### 9.3 PKU urine
+This view is **not the output of a trained neural network** and is not a patient-specific or clinical activity estimate. Its lines represent curated associations, not causal paths; the slider is illustrative. Red and blue/pink edges encode the graph's signs as described in the legend.
 
-- human PKU urine literature summary
-- alkaptonuria positive-control caveat
-- visit selector
-- key metabolite median-change chart
-- downloadable test table
+**Separate graph-model artifact, not rendered in this view:** `scripts/build_hierarchical_gnn.py` also generates graph-propagated features from the same 9-sample stool cohort and evaluates a graph-informed logistic regression with leave-one-out CV. Its saved metrics are accuracy = 1.00, balanced accuracy = 1.00, F1 = 1.00, and AUROC = 1.00, with a 200-permutation AUROC p = 0.00498. This is feasibility-only: n=9 is far too small for a generalization claim. The current interactive tab does not load or display these metrics/embeddings; it uses the graph nodes and edges and recalculates the fixed-baseline slider visualization.
 
-### 9.4 GSE294755 classifier
+### 3.5 GTEx empirical cross-organ graph
 
-- carrier/noncarrier counts
-- Phe-condition counts
-- LOOCV accuracy
-- balanced accuracy
-- ROC-AUC
-- pseudo-R²
-- permutation p-values
-- top-probe heatmap
-- sample-limit warning
+**Cohort and method**
 
-### 9.5 Graph/GNN
+- GTEx v11 healthy-reference expression: 117 donors complete across liver, brain, and gut; 205 measured genes.
+- Expression is adjusted for age, sex, ischemic time, RIN, death circumstance, and sequencing batch.
+- For each gene and organ pair, the app uses donor-level partial Spearman correlation, with 1,000 permutations for p-values.
+- Benjamini–Hochberg correction is applied across gene–organ-pair tests. Retained edges require |r| ≥ 0.20 and q ≤ 0.05; 64 edges pass.
 
-- hierarchical graph metric cards
-- Phe activation slider
-- organ/gene/pathway/genus node filtering
-- layer-1/layer-2 filtering
-- spread-out two- and four-organ activation graph
-- blue activation and red inhibition edges
-- sample activation heatmap
-- node and edge CSV download
+**Current view and example**
 
-### 9.6 Interventions
+- The gene selector names the gene and organ pair (not an index or r/q value).
+- A triangle shows that gene across liver, brain, and gut. Only BH-retained edges are drawn; line width scales with |r|, and r/q labels are shown on the edges. A donor-level residual-expression scatter is provided for the selected pair.
+- The current initial example is **ALPG, liver–gut**: partial Spearman r = 0.66, BH q = 0.02, permutation p = 0.001. This is a healthy-tissue association, not evidence of causal transfer or a PKU-specific relationship.
 
-- patient-specific synthetic intervention ranking
-- observed-versus-predicted Phe graph
-- synthetic/real data upload modes
-- intervention heatmap
-- mechanism graph
-- docking CSV upload
-- intervention catalogue and risk warnings
+**Kidney coverage:** kidney is available for the PAH expression panel (115 samples from 111 donors), but only 31 donors overlap the complete three-organ cohort. Adding kidney to the coupling analysis would reduce the matched cohort from 117 to 31, so kidney is not included in this graph. The app keeps the explanation and coverage note in a collapsible card.
 
-### 9.7 Virome and limits
+### 3.6 PKU severity classifier
 
-- measured metavirome CSV uploader
-- top-virus bar chart
-- group abundance box plot
-- external metavirome reference table
-- 16S-versus-virome distinction
-- PKU virome limitation
+**Labels and data preparation**
 
----
+- The displayed severity order is MHP = 0 (mild hyperphenylalaninemia), MPKU = 1 (mild phenylketonuria), CPKU = 2 (classical phenylketonuria).
+- The supplied files do not define diagnostic Phe thresholds. The app therefore does not apply the conventional <600, 600–1200, or >1200 µmol/L cutoffs as if they were PPML-provided definitions.
+- The three supplied class archives are aligned into 1,392 rows with 30 anonymous features. The source does not identify patient/sample IDs or map those columns to named biological variables; despite field names in accompanying documentation, no supplied feature can be verified as blood Phe or a specific allele.
+- Data-flow line shown in the app: **1,392 aligned rows → 767 unique patterns → 80 ambiguous patterns excluded → 687 cleaned patterns → 647 genotype-grouped evaluation rows**. The final reduction is from excluding conflicting allele-pair groups and deduplicating after dropping features 11–13.
+- Feature 11 is excluded as low-confidence; features 12–13 are constant. The main tabular model uses the remaining 27 features.
 
-## 10. Virtual patient and external patient features
+**Main classifier result**
 
-### 10.1 Virtual patients
+The visible primary model is histogram gradient boosting, evaluated with stratified 5-fold cross-validation on the 687 cleaned patterns:
 
-The virtual profile generator creates 30 synthetic records with:
+| Measure | Result |
+|---|---:|
+| Accuracy | 0.56 |
+| Balanced accuracy | 0.53 |
+| 95% Wilson interval for accuracy | 0.53–0.60 |
+| Majority-class baseline | 279/687 = 40.60% |
 
-- patient ID
-- age
-- phenotype
-- Phe
-- Tyr
-- Phe/Tyr ratio
-- diet adherence
-- BH4 responsiveness
-- metabolic control
-- PAH residual activity
-- SLC7A5 carrier status
-- origin label
+The saved metrics also report macro-F1 = 0.527 and macro one-vs-rest AUROC = 0.739; those two metrics are not shown as headline cards in the tab. This is exploratory validation on anonymous, deduplicated patterns, not an external patient-level test. The primary stratified evaluation is not grouped by reconstructed genotype, so related genotype patterns may occur across folds.
 
-Virtual patients are demonstrations only.
+**Allele-pair lookup**
 
-### 10.2 External patient table
+The lookup table compares observed class counts with averaged held-out probabilities from a separate 5-fold GroupKFold evaluation that holds reconstructed allele pairs out of training. Dropdown entries are sorted by observation count, include n, and use readable allele notation. For groups with n < 5, the app displays counts without percentages; one observation is too sparse to assess agreement. Counts are genotype rows, not verified distinct patients.
 
-Required columns:
+Example shown by the current data: `c.1252A>C (p.Thr418Pro) / c.617A>G` has one observed row (MPKU) and model probabilities of approximately MHP 79.8%, MPKU 15.0%, and CPKU 5.2%. With n=1, this is not evidence that the model was right or wrong.
 
-- patient_id
-- age
-- phenotype
-- phe_umol_l
-- tyr_umol_l
-- diet_adherence
-- bh4_responsive
+**Confusion matrix**
 
-Optional columns:
+The row-shaded table is from the separate sequence-and-graph-feature evaluation, with genotype-grouped 5-fold CV and n=647. Rows are actual labels; columns are predicted labels:
 
-- metabolic_control
-- pah_residual_activity
-- slc7a5_carrier
-- data_origin
+| Actual \ Predicted | MHP | MPKU | CPKU | Recall |
+|---|---:|---:|---:|---:|
+| MHP | 149 (61%) | 40 (16%) | 54 (22%) | 0.61 |
+| MPKU | 64 (44%) | 34 (23%) | 49 (33%) | 0.23 |
+| CPKU | 52 (20%) | 43 (17%) | 162 (63%) | 0.63 |
 
-External patient uploads must be de-identified and consented.
+The key limitation is MPKU: only 23% of actual MPKU rows are recovered as MPKU. The grouped evaluation has accuracy 0.533. It is distinct from the main histogram-gradient-boosting metrics above.
 
-### 10.3 Measured virome table
+**PPML allele severity versus BLOSUM62**
 
-Required columns:
+- Exact coding-change matching to ClinVar yields 139 matched missense changes; the primary plot retains 45 alleles with at least 5 PPML genotype rows.
+- The scatter plots BLOSUM62 score against mean observed severity (MHP=0, MPKU=1, CPKU=2), sizes points by row count, labels the largest points, and reports Spearman r = -0.24, 95% bootstrap CI [-0.50, 0.06], p = 0.11, n = 45.
+- The direction is compatible with more conservative substitutions having lower severity, but the association is small and not statistically significant.
+- Severity depends on both alleles in a genotype. An allele's average is therefore mixed with its partner allele; the plotted association is descriptive and is not a single-variant causal effect.
 
-- sample_id
-- virus_name
-- relative_abundance
+### 3.7 PAH variants
 
-Optional columns:
+The PAH tab has three sub-tabs: **Variant analysis**, **BLOSUM62 baseline**, and **Expression and regulation**.
 
-- group
-- taxonomy
-- run_id
-- detected_contig
+#### Variant analysis: ClinVar track and linked structure
 
-This should contain validated metavirome or shotgun-virome output. It should not contain 16S bacterial abundance.
+**ClinVar preparation:** the current integrated table contains 1,729 PAH variant records; 789 missense records have parseable BLOSUM62 scores, and 98 are classified as nonsense/stop-gained. The track merges pathogenic, likely pathogenic, and pathogenic/likely pathogenic missense records, retains distinct ClinVar allele IDs, and excludes missing or out-of-range positions.
 
----
+**Interactive residue track**
 
-## 11. Preprocessing and integration
+- Bars count distinct ClinVar variant records per 10-residue bin, not patients. Clicking a position updates the selected variant and the adjacent structure view.
+- The track annotates p.Arg243Gln and p.Arg408Trp as frequently reported examples. Catalogue density is not a mutation rate or proof of a biological hotspot.
+- Domain shading is based on UniProt/PDB spans. The current counts and rates are:
 
-### 11.1 Source identity rules
+| Region | Distinct records | Residues | Records per residue |
+|---|---:|---:|---:|
+| ACT (36–114) | 64 | 79 | 0.81 |
+| Catalytic (118–424) | 431 | 307 | 1.40 |
+| Other/unresolved spans | 14 | 66 | 0.21 |
 
-Datasets were separated by:
+**Linked 3D viewer and structural results**
 
-- species
-- assay
-- specimen
-- cohort
-- treatment
-- PKU label quality
-- donor/sample identifier
+- Structure: human PAH PDB 1J8U, 1.5 Å resolution, with iron and BH4 shown. UniProtKB P00439 supplies the ACT-domain annotation.
+- The selected variant determines the highlighted residue. The viewer labels and zooms to it, and shows distance to the active-site iron and relative solvent-accessible surface area (SASA) as a burial measure.
+- The resolved structure covers residues 118–424 only. Outside that interval, the viewer cannot provide a residue distance or burial metric.
+- The default p.Arg408Trp view reports about 21.90 Å to iron and 7.98% relative SASA (classified as buried).
+- Structural features are joined to the 45 PPML alleles with n ≥ 5; 40 fall within the structure. Across those 40 alleles, distance to iron has Spearman ρ = -0.20, p = 0.22, 95% bootstrap CI [-0.50, 0.13]. Relative SASA has ρ = -0.20, p = 0.22, 95% CI [-0.53, 0.14]. These are exploratory, weak associations, not validated predictors.
 
-The project did not merge unrelated 16S, mouse, iPSC, urine, GTEx and viral datasets into one patient-level matrix.
+#### BLOSUM62 baseline
 
-### 11.2 16S cleaning
+- The score distribution covers the 509 distinct pathogenic-like missense records with parseable BLOSUM62 scores; scores range from -3 to +3.
+- **40.28%** (displayed as 40%) have BLOSUM62 ≥ 0. This is a sensitivity summary of conservative substitutions among pathogenic-like catalogue records, not a pathogenicity classifier.
+- The chart groups only the pathogenic-like records. The one likely-benign p.Lys274Glu record is an annotation, not a separate bar or a benign comparison group.
+- The app does not report a pathogenic-versus-benign AUROC: the bundled ClinVar subset does not supply enough records in both exact classes for that comparison.
+- Three parseable records match human PAH position 263. This is a catalogue cross-reference, not a functional assay.
 
-The pediatric counts:
+#### Expression and regulation
 
-- matched by accession
-- preserved the PKU/control labels
-- filtered genera below 20% prevalence
-- used relative abundance
-- calculated Shannon diversity
-- calculated Bray-Curtis distances
-- ran PERMANOVA
-- ran univariate CLR-space Mann-Whitney tests
-- calculated Benjamini-Hochberg q-values
+This panel currently displays **healthy GTEx PAH expression**, not a regulatory assay or PKU patient expression. It uses 6,497 target-organ samples across all available samples in the selected organs:
 
-Missing values were not replaced with zero in GTEx or biological measurements unless scientifically justified.
+| Organ | Samples | PAH median TPM |
+|---|---:|---:|
+| Liver | 262 | 278.77 |
+| Kidney | 115 | 31.38 |
+| Brain | 3,030 | 0.70 |
+| Gut | 3,090 | 0.036 |
 
-### 11.3 Urine cleaning
+The distribution shows highest PAH expression in liver, moderate expression in kidney, and low typical expression in brain and gut. These are tissue-level healthy-reference summaries, not evidence of patient-specific regulation or disease severity.
 
-For ST002297:
+## 4. Interpretation limits that apply across tabs
 
-- `.1` and `.1.1` columns remain replicate identifiers
-- P63/P64/P65 are not silently renamed
-- visit arms are inferred from the Factors row
-- values remain scaled intensity
-- change from V1 is calculated patient-wise
-- Mann-Whitney and FDR tests are applied separately at V4 and V6
+1. **Healthy reference versus disease:** GTEx describes healthy tissues. Its expression and coupling results do not establish PKU patient biology.
+2. **Association versus causation:** neither graph draws causal flow. Correlations and curated edges are not mechanisms.
+3. **Small cohorts:** the pediatric stool cohort has only 9 samples; GSE294755 has 19 arrays and one unpaired line.
+4. **Anonymous severity features:** the PPML feature matrices lack verified feature names and patient IDs. The row counts in lookup and correlation analyses must not be presented as numbers of distinct patients.
+5. **Classifier generalization:** no independent external test cohort is available. The primary stratified CV and the separate genotype-grouped CV answer different questions and have different n.
+6. **Variant catalogue bias:** ClinVar record counts reflect reported catalogue entries, not population mutation rates, patient counts, or hotspot activity.
+7. **BLOSUM limits:** substitution scores summarize evolutionary substitution tendencies; they are not clinical pathogenicity probabilities.
+8. **Structure coverage:** only residues 118–424 are resolved in PDB 1J8U; structural measurements cannot be assigned outside this range.
 
-### 11.4 Gene and graph harmonization
+## 5. Reproducibility and current analysis artifacts
 
-The KEGG gene-set identifiers are normalized to gene symbols and Ensembl IDs where available.
+The app reads the prepared artifacts rather than repeating every source-data analysis at page load. Relevant scripts and output locations include:
 
-Missing GTEx genes:
+| Current view | Analysis/preparation scripts | Main artifacts consumed by the app |
+|---|---|---|
+| Gut microbiome | `scripts/preprocess_attached_tracks.py` | `processed/attached_tracks/gut_pediatric_genus_tests.csv`, `gut_pediatric_pcoa.csv`, `attached_track_audit.csv` |
+| iPSC PCA | `scripts/process_gse294755.py` | `processed/external/gse294755_expression.parquet`, `gse294755_sample_labels.csv` |
+| Hierarchical graph | `scripts/build_hierarchical_gnn.py`, `scripts/graph_activity.py` | `processed/gnn/hierarchical_graph_nodes.csv`, `hierarchical_graph_edges.csv`, `hierarchical_graph_node_ranking.csv`; separate model outputs in the same folder are not displayed in the current graph tab |
+| GTEx empirical graph | `scripts/build_empirical_gtex_graph.py`, `scripts/empirical_graph_view.py` | `processed/gnn_empirical/empirical_graph_manifest.json`, `empirical_gene_couplings.csv`, `empirical_graph_nodes.csv`; complete-donor GTEx expression and metadata under `processed/cleaned/` |
+| Severity classifier | `scripts/train_severity_classifier.py`, `scripts/build_ppml_genotype_lookup.py`, `scripts/train_ppml_ablation.py` | `processed/severity/severity_data_audit.json`, `severity_model_metrics.csv`, `ppml_genotype_lookup.csv`, `ppml_genotype_grouped_oof_predictions.csv`, `ppml_ablation.json` |
+| PAH BLOSUM and structure | `scripts/score_pah_blosum.py`, `scripts/pah_structure_features.py` | `processed/variant_evidence/blosum62_manifest.json`, `pah_blosum62_missense.csv`, `pah_1j8u_structure_manifest.json`, `pah_1j8u_residue_features.csv`, `pah_1j8u_ppml_structural_join.csv`, and the 1J8U viewer structure |
+| GTEx PAH expression | GTEx v11 extraction and harmonization outputs | `processed/cleaned/gtex_target_organs_all_available_expression.parquet`, `gtex_target_sample_metadata.parquet`, `gtex_gene_mapping.csv` |
 
-- absent curated genes remain absent
-- missing genes are not replaced with zero
-
-ClinVar variants:
-
-- kept separate
-- not joined to GTEx donors
-- not treated as donor genotype data
-
----
-
-## 12. Dashboard runtime fixes
-
-The project found and corrected:
-
-- wrong urine arm parsing
-- duplicate-column interpretation
-- Python heatmap variance error caused by mixed string/numeric columns
-- embedding CSV index/column handling
-- node overlap in the graph visualization
-- kidney omitted from the organ graph
-- repeated organ nodes from the old flat graph
-- missing guard for empty or malformed uploaded tables
-- ambiguous classifier descriptions
-
-Remaining UI items should be considered design work, not scientific bugs.
-
----
-
-## 13. Reproducibility
-
-### 13.1 Setup
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### 13.2 Main pipeline
-
-```powershell
-python .\scripts\run_attached_pipeline.py
-python .\scripts\generate_virtual_pku_patients.py --n 30 --seed 42
-python .\scripts\rank_virtual_interventions.py
-python .\scripts\build_hierarchical_gnn.py
-python .\scripts\build_external_training_catalog.py
-python .\scripts\train_gse294755_classifier.py
-streamlit run .\app.py
-```
-
-### 13.3 Tests
-
-```powershell
-python -m unittest tests/test_attached_tracks.py tests/test_preprocessing.py
-python -m compileall -q .\scripts .\app.py
-```
-
-At the last validation pass:
-
-- 17 tests passed
-- Python scripts compiled successfully
-
----
-
-## 14. Major scripts
-
-| Script | Purpose |
-|---|---|
-| `preprocess_attached_tracks.py` | audit urine, 16S and excluded tracks |
-| `run_attached_pipeline.py` | run attached-track pipeline |
-| `build_hierarchical_gnn.py` | two-layer hierarchical graph and small-sample PKU/control feasibility classifier |
-| `train_gse294755_classifier.py` | GSE294755 LOOCV classifier |
-| `process_gse294755.py` | parse GSE294755 expression/labels |
-| `process_gse148349.py` | split GSE148349 mouse/cell metadata |
-| `download_external_pku_data.py` | download public GEO matrices |
-| `build_external_training_catalog.py` | catalog external PKU 16S cohorts |
-| `audit_virome_evidence.py` | verify whether the 16S files support virome analysis |
-| `import_virome_abundance.py` | validate uploaded metavirome abundance |
-| `generate_virtual_pku_patients.py` | generate clearly labeled virtual patients |
-| `rank_virtual_interventions.py` | generate transparent intervention scores |
-| `prepare_model_inputs.py` | prepare GTEx/model-ready graph package |
-| `preprocess_pku_data.py` | audit and harmonize original GTEx/PKU inputs |
-| `app.py` | Streamlit dashboard |
-
----
-
-## 15. Limitations
-
-### 15.1 No matched PKU patient classifier
-
-The project has no single dataset containing matched:
-
-- PKU versus control label
-- liver expression
-- brain expression
-- kidney expression
-- gut microbiome
-- urine/metabolite profile
-- genotype
-- virome
-
-No valid cross-organ patient classifier can be claimed.
-
-### 15.2 Nine-sample gut classifier
-
-The 9-sample gut cohort:
-
-- is too small for clinical ML;
-- can overfit severely;
-- is affected by diet and cohort structure;
-- has no independent test set;
-- cannot establish generalizable PKU/control separation.
-
-The LOOCV permutation result is only a feasibility check.
-
-### 15.3 GSE294755
-
-The iPSC dataset:
-
-- is not independent patient tissue;
-- was cultured under Phe conditions;
-- does not contain direct patient phenotype labels;
-- may have experimental batch effects;
-- cannot validate clinical PKU classification.
-
-### 15.4 GSE148349
-
-The study:
-
-- mixes mouse and human cell lines;
-- is primarily a base-editing safety and efficacy study;
-- is not a clean PKU-versus-control transcriptomic cohort.
-
-### 15.5 Urine
-
-The urine table:
-
-- is alkaptonuria, not PKU;
-- uses scaled intensity;
-- does not validate a PKU biomarker.
-
-The 2025 human PKU urine and plasma studies are article-evidence sources. Their raw patient-level matrices were not confirmed and should not be inferred into the dashboard.
-
-### 15.6 16S does not measure virome
-
-PRJNA1161376 and the additional PKU microbiome projects use 16S amplicon sequencing.
-
-They cannot:
-
-- identify viral contigs;
-- quantify phage or eukaryotic viruses;
-- establish bacteriophage activation;
-- establish correlation of virome with PKU.
-
-Virus-HostDB host associations are indirect knowledge links, not measured patient phage abundance.
-
-### 15.7 Virome references
-
-The VEO-IBD metavirome study is not PKU.
-
-Any cross-disease virome inference is an exploratory transfer hypothesis.
-
-### 15.8 Intervention and docking
-
-Intervention ranking:
-
-- uses synthetic rules;
-- does not predict treatment response;
-- does not account for dose, contraindication or adverse effects;
-- is not an outcome-trained model.
-
-Docking:
-
-- requires external structures and computed outputs;
-- does not infer binding from the dashboard without uploaded results.
-
-### 15.9 Graph limitations
-
-The graph:
-
-- uses a fixed module;
-- uses pathway membership and biologically selected gene lists;
-- uses illustrative activation rules;
-- may omit organ-specific post-translational, protein and metabolite context;
-- does not prove causality;
-- does not include phosphoproteomics or flux data.
-
----
-
-## 16. Data leakage and validation rules
-
-The project should enforce:
-
-- split by donor/participant, never by tissue row;
-- never split repeated iPSC samples from the same original source as independent independent training units;
-- keep preprocessing fit only on training folds;
-- use external cohorts only as independent validation;
-- separate 16S, VLP sequencing, RNA-seq and microarray data;
-- do not merge species or assay types;
-- preserve original identifiers and source accession;
-- report sample exclusion counts;
-- report unmatched identifiers;
-- report no-filled-zero rules;
-- report permutation tests and confidence intervals;
-- require independent replication before any PKU diagnosis claim.
-
----
-
-## 17. Recommended next steps
-
-### 17.1 Highest priority: patient-level PKU dataset
-
-Build or obtain:
-
-- at least 100-200 independent PKU patients
-- an age-matched and diet-matched control cohort
-- confirmed phenotype and metabolic control
-- blood Phe/Tyr
-- genotype/PAH variant data
-- treatment/BH4 responsiveness
-- stool 16S or shotgun metagenomics
-- urine metabolomics
-- liver/brain proxies or tissue-level expression where feasible
-
-### 17.2 Process the external 16S cohorts
-
-Download and harmonize PRJNA447916 and PRJNA355863:
-
-- use a common primer region;
-- use a common sequence classifier;
-- export ASV/OTU abundance;
-- preserve sample labels;
-- test batch correction;
-- keep cohort/source as a covariate;
-- validate in a fully separate cohort.
-
-Do not merge PRJNA908845 until the two-sample run context and phenotype labels are confirmed.
-
-### 17.3 Add a true metavirome cohort
-
-For virome correlation:
-
-- matched PKU/control stool
-- VLP-enriched metagenomics
-- both DNA and RNA protocols
-- negative controls
-- duplicate/multiple stools
-- matched bacteria shotgun data
-- diet and Phe-control covariates
-- independent validation
-
-### 17.4 Improve the GNN
-
-For an actual learnable GNN:
-
-- install PyTorch and PyTorch Geometric;
-- use organ-specific feature matrices;
-- add node and edge learnable parameters;
-- split by donor;
-- train on patient labels;
-- use nested cross-validation;
-- report uncertainty;
-- test against an independent external cohort;
-- avoid synthetic activation values masquerading as learned expression.
-
-### 17.5 Improve intervention prediction
-
-Only after outcome data are available:
-
-- patient baseline Phe
-- treatment initiation
-- observed post-treatment Phe
-- drug/dose/adherence
-- adverse events
-- response/nonresponse labels
-- external outcome validation
-
-Train and validate only with actual clinical outcomes.
-
-### 17.6 Improve the dashboard
-
-Add:
-
-- data provenance badges
-- evidence strength badges
-- direct download links
-- API for data upload
-- de-identification checks
-- model-card page
-- cohort/sample exclusion page
-- explicit audit trail
-- confidence intervals
-- observed-model-calibration plot
-- independent holdout label
-- privacy and safety wording
-
----
-
-## 18. Recommended project conclusions
-
-1. The project has a strong reproducible data preprocessing and knowledge-graph foundation.
-2. The graph is now organ-specific and includes liver, brain, gut and kidney.
-3. The 9-row gut classifier is a feasibility check only.
-4. GSE294755 shows potentially useful iPSC carrier/Phe-condition signals but is not a clinical PKU classifier.
-5. The urine positive control is alkaptonuria and should not be interpreted as PKU evidence.
-6. The gut 16S data are underpowered.
-7. No matched PKU metavirome dataset is present.
-8. Intervention ranking is synthetic and not clinical ML.
-9. The next decisive step is to acquire or safely collect a matched, patient-level PKU cohort with microbiome, urine, genotype and outcome data.
-
----
-
-## 19. Key files
-
-- `app.py`
-- `PROJECT_HANDOFF.md`
-- `COMPLETE_PROJECT_REPORT.md`
-- `requirements.txt`
-- `scripts/`
-- `tests/`
-- `data/attached/`
-- `data/external/`
-- `processed/attached_tracks/`
-- `processed/external/`
-- `processed/gnn/`
-- `processed/model_ready/`
-
-
+The current UI's fixed-baseline graph propagation is implemented in `scripts/graph_activity.py`; it does not depend on fitting a classifier during interaction. Re-running source pipelines may require the original input data and environment dependencies, but the app itself uses the existing prepared artifacts.
