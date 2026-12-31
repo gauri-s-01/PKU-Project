@@ -1,6 +1,5 @@
 # PKU Multi-Omics Project: Complete Report
 
-**Report date:** 2026-12-26  
 **Project:** Hierarchical multi-organ PKU analysis, gut microbiome/virome integration, intervention exploration and dashboard  
 **Status:** Research prototype; not a clinical diagnostic or treatment system
 
@@ -1084,12 +1083,4 @@ Add:
 - `processed/gnn/`
 - `processed/model_ready/`
 
-For another AI or collaborator, start with:
 
-1. this report;
-2. `PROJECT_HANDOFF.md`;
-3. `scripts/README.md`;
-4. `app.py`;
-5. `scripts/build_hierarchical_gnn.py`;
-6. `scripts/train_gse294755_classifier.py`;
-7. the relevant data and manifest files.
